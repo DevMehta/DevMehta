@@ -1,10 +1,4 @@
 - 👋 Hi, I’m @DevMehta
-- 👀 I’m interested in full stack development with .Net Framework and SqlServer, and I'm also interested in Game Development with Unity and Blender
-- 🌱 I’m currently learning Data Structures and algorithms.
-- 💞️ I’m looking to collaborate on interesting Projects releted to Dextop, Linux and Mobile Development
+- 👀 I’m a full stack development with Frontend: React, ASP.Net Backend: Python (Flask. FastAPI), C#, Deployment: Docker, Nginx, AWS experience and I'm also interested in Game Development with Unity and Blender
+- 💞️ I’m open to collaborate on interesting Project.
 - 📫 You can reach me on my linkedin Profile: https://www.linkedin.com/in/devesh-mehta-cg/
-
-<!---
-DevMehta/DevMehta is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
