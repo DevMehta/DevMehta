@@ -87,8 +87,7 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
           exit={{ opacity: 0 }}
           onMouseDown={(e) => e.target === e.currentTarget && onClose()}
         >
-          <div className="no-print mx-auto mb-4 flex max-w-[210mm] items-center justify-between gap-2">
-            <p className="font-mono text-xs text-ink-400">résumé · A4 · no phone number by design</p>
+          <div className="no-print mx-auto mb-4 flex max-w-[210mm] items-center justify-end gap-2">
             <div className="flex gap-2">
               <button className="btn btn-primary !py-1.5" onClick={() => window.print()}>
                 <Printer size={14} /> Print / Save PDF
@@ -140,7 +139,7 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
 
             <div className="cv-body grid gap-x-8 px-8 py-6 sm:grid-cols-[1fr_200px] sm:px-10">
               {/* Main column */}
-              <div className="min-w-0">
+              <div className="cv-main min-w-0">
                 <CvSection title="Profile">
                   <p>
                     AI/ML and full stack engineer with 3+ years building production AI pipelines, automation systems and full-stack
@@ -193,7 +192,7 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
               </div>
 
               {/* Sidebar */}
-              <aside className="min-w-0 sm:border-l sm:border-slate-200 sm:pl-6">
+              <aside className="cv-side min-w-0 sm:border-l sm:border-slate-200 sm:pl-6">
                 <CvSection title="Tech stack">
                   <div className="space-y-2.5">
                     {skills.map((g) => (
