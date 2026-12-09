@@ -23,7 +23,7 @@ export const site = {
 export type Engagement = 'hourly_usd' | 'fixed_usd' | 'fixed_inr'
 
 /**
- * Budget minimums. Hourly is inclusive (≥ $10/hr); fixed-price budgets must be strictly greater.
+ * Budget minimums. Hourly is inclusive (≥ $15/hr); fixed-price budgets must be strictly greater.
  * Mirrored in worker/src/index.ts.
  */
 export interface BudgetRule {
@@ -33,17 +33,17 @@ export interface BudgetRule {
   symbol: string
   unit: string
   display: string
-  /** Human phrasing for notices, e.g. "at least $10/hr". */
+  /** Human phrasing for notices, e.g. "at least $15/hr". */
   phrase: string
 }
 
 export const budgetRules: Record<Engagement, BudgetRule> = {
-  hourly_usd: { min: 10, inclusive: true, label: 'Hourly', symbol: '$', unit: 'USD / hr', display: '≥ $10/hr', phrase: 'at least $10/hr (≥ $10/hr)' },
+  hourly_usd: { min: 15, inclusive: true, label: 'Hourly', symbol: '$', unit: 'USD / hr', display: '≥ $15/hr', phrase: 'at least $15/hr (≥ $15/hr)' },
   fixed_usd: { min: 500, inclusive: false, label: 'Fixed-Price (USD)', symbol: '$', unit: 'USD total', display: '> $500 USD', phrase: 'more than $500 USD (> $500)' },
   fixed_inr: { min: 50000, inclusive: false, label: 'Fixed-Price (INR)', symbol: '₹', unit: 'INR total', display: '> ₹50,000 INR', phrase: 'more than ₹50,000 INR (> ₹50,000)' },
 }
 
-export const minimumsSummary = 'Minimums: ≥ $10/hr | > $500 USD | > ₹50,000 INR'
+export const minimumsSummary = 'Minimums: ≥ $15/hr | > $500 USD | > ₹50,000 INR'
 
 export function qualifies(engagement: Engagement, amount: number): boolean {
   const rule = budgetRules[engagement]

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Award, GraduationCap } from 'lucide-react'
+import { Award, Boxes, BrainCircuit, Cloud, Database, GraduationCap, LayoutTemplate, Server, type LucideIcon } from 'lucide-react'
 import { certifications, education, experience, skills } from '../data/profile'
 import { Section } from './ui'
 
@@ -34,18 +34,56 @@ export function Experience() {
   )
 }
 
+const ACCENTS: { icon: LucideIcon; bar: string; glow: string; iconBox: string; core: string; dot: string; hover: string }[] = [
+  { icon: BrainCircuit, bar: 'from-emerald-400 to-teal-300', glow: 'bg-emerald-500/30', iconBox: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300', core: '!border-emerald-400/50 !bg-emerald-400/10 !text-emerald-200', dot: 'bg-emerald-300', hover: 'hover:border-emerald-400/40' },
+  { icon: Server, bar: 'from-sky-400 to-cyan-300', glow: 'bg-sky-500/30', iconBox: 'border-sky-400/30 bg-sky-400/10 text-sky-300', core: '!border-sky-400/50 !bg-sky-400/10 !text-sky-200', dot: 'bg-sky-300', hover: 'hover:border-sky-400/40' },
+  { icon: LayoutTemplate, bar: 'from-violet-400 to-fuchsia-300', glow: 'bg-violet-500/30', iconBox: 'border-violet-400/30 bg-violet-400/10 text-violet-300', core: '!border-violet-400/50 !bg-violet-400/10 !text-violet-200', dot: 'bg-violet-300', hover: 'hover:border-violet-400/40' },
+  { icon: Cloud, bar: 'from-amber-400 to-orange-300', glow: 'bg-amber-500/30', iconBox: 'border-amber-400/30 bg-amber-400/10 text-amber-300', core: '!border-amber-400/50 !bg-amber-400/10 !text-amber-200', dot: 'bg-amber-300', hover: 'hover:border-amber-400/40' },
+  { icon: Database, bar: 'from-rose-400 to-pink-300', glow: 'bg-rose-500/30', iconBox: 'border-rose-400/30 bg-rose-400/10 text-rose-300', core: '!border-rose-400/50 !bg-rose-400/10 !text-rose-200', dot: 'bg-rose-300', hover: 'hover:border-rose-400/40' },
+  { icon: Boxes, bar: 'from-lime-400 to-emerald-300', glow: 'bg-lime-500/30', iconBox: 'border-lime-400/30 bg-lime-400/10 text-lime-300', core: '!border-lime-400/50 !bg-lime-400/10 !text-lime-200', dot: 'bg-lime-300', hover: 'hover:border-lime-400/40' },
+]
+
 export function Skills() {
   return (
     <Section id="skills" eyebrow="Toolbox" title="Skills matrix">
-      <div className="grid gap-px overflow-hidden rounded-xl border hairline bg-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((g) => (
-          <div key={g.group} className="bg-ink-900 p-5">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-ink-400">{g.group}</h3>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {g.items.map((s) => <li key={s} className="chip">{s}</li>)}
-            </ul>
-          </div>
-        ))}
+      <p className="-mt-4 mb-6 flex items-center gap-2 font-mono text-xs text-ink-400">
+        <span className="inline-block h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.8)]" />
+        Highlighted = core skills I use most in production
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.map((g, i) => {
+          const a = ACCENTS[i % ACCENTS.length]
+          const Icon = a.icon
+          const rest = g.items.filter((s) => !g.core.includes(s))
+          return (
+            <motion.div
+              key={g.group}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.35, delay: i * 0.05 }}
+              className={`group relative overflow-hidden rounded-xl border hairline bg-ink-900 p-5 transition-colors ${a.hover}`}
+            >
+              <div className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${a.bar}`} />
+              <div className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-40 blur-2xl transition-opacity group-hover:opacity-70 ${a.glow}`} />
+              <div className="relative flex items-center justify-between gap-3">
+                <h3 className="flex items-center gap-2.5 font-semibold text-white">
+                  <span className={`grid h-8 w-8 place-items-center rounded-lg border ${a.iconBox}`}><Icon size={16} /></span>
+                  {g.group}
+                </h3>
+                <span className="font-mono text-[11px] text-ink-500">{String(g.items.length).padStart(2, '0')}</span>
+              </div>
+              <ul className="relative mt-4 flex flex-wrap gap-1.5">
+                {g.core.map((s) => (
+                  <li key={s} className={`chip font-medium ${a.core}`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${a.dot}`} />{s}
+                  </li>
+                ))}
+                {rest.map((s) => <li key={s} className="chip">{s}</li>)}
+              </ul>
+            </motion.div>
+          )
+        })}
       </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">

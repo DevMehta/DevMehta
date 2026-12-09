@@ -162,11 +162,12 @@ export const certifications = [
   { name: 'Career Edge — Young Professional', issuer: 'TCS iON', year: '2020' },
 ]
 
-export const skills: { group: string; items: string[] }[] = [
-  { group: 'Applied AI & LLMs', items: ['LLM pipelines', 'Ollama / Mistral', 'Hugging Face', 'OpenAI API', 'Microsoft AutoGen', 'faster-whisper', 'pyannote', 'OpenCV', 'TensorFlow', 'PyTorch'] },
-  { group: 'Backend & APIs', items: ['Python', 'Flask', 'FastAPI', 'Django', 'Node.js', 'ASP.NET', 'REST', 'WebSockets / Socket.IO', 'Redis', 'OAuth2', 'Webhooks & jobs'] },
-  { group: 'Frontend', items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
-  { group: 'Cloud & DevOps', items: ['AWS (RDS, S3, EC2)', 'Cloudflare Workers', 'Docker', 'GitHub Actions', 'Linux', 'FFmpeg'] },
-  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'SQL Server'] },
-  { group: 'Games & XR', items: ['Unity', 'C#', 'Blender', 'WebGL', 'AR'] },
+/** `core` = strongest, most-used skills; highlighted in the Skills matrix. */
+export const skills: { group: string; items: string[]; core: string[] }[] = [
+  { group: 'Applied AI & LLMs', core: ['LLM pipelines', 'Ollama / Mistral', 'faster-whisper', 'OpenAI API'], items: ['LLM pipelines', 'Ollama / Mistral', 'Hugging Face', 'OpenAI API', 'Microsoft AutoGen', 'faster-whisper', 'pyannote', 'OpenCV', 'TensorFlow', 'PyTorch'] },
+  { group: 'Backend & APIs', core: ['Python', 'Flask', 'FastAPI', 'REST'], items: ['Python', 'Flask', 'FastAPI', 'Django', 'Node.js', 'ASP.NET', 'REST', 'WebSockets / Socket.IO', 'Redis', 'OAuth2', 'Webhooks & jobs'] },
+  { group: 'Frontend', core: ['React', 'TypeScript'], items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
+  { group: 'Cloud & DevOps', core: ['AWS (RDS, S3, EC2)', 'Docker'], items: ['AWS (RDS, S3, EC2)', 'Cloudflare Workers', 'Docker', 'GitHub Actions', 'Linux', 'FFmpeg'] },
+  { group: 'Data', core: ['PostgreSQL'], items: ['PostgreSQL', 'MySQL', 'SQL Server'] },
+  { group: 'Games & XR', core: ['Unity', 'C#'], items: ['Unity', 'C#', 'Blender', 'WebGL', 'AR'] },
 ]

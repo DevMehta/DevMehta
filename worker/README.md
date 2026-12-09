@@ -2,7 +2,7 @@
 
 Cloudflare Worker behind the portfolio's **Commission a Project** form. It:
 
-- re-checks the budget on the server: hourly **≥ $10/hr USD** (inclusive: `budget >= 10`), fixed-price **> $500 USD** (`budget > 500`) and **> ₹50,000 INR** (`budget > 50000`). Anything else gets a `422`
+- re-checks the budget on the server: hourly **≥ $15/hr USD** (inclusive: `budget >= 15`), fixed-price **> $500 USD** (`budget > 500`) and **> ₹50,000 INR** (`budget > 50000`). Anything else gets a `422`
 - drops bot submissions caught by a hidden honeypot field (`website`)
 - verifies Cloudflare Turnstile if `TURNSTILE_SECRET` is set
 - accepts CORS requests only from `ALLOWED_ORIGINS` (by default the live site plus the Vite dev/preview ports on localhost)
@@ -50,6 +50,6 @@ For local development, put the same variables in `../.env.local`.
 npx wrangler dev   # set the key for local dev in worker/.dev.vars: RESEND_API_KEY=...
 curl -X POST http://localhost:8787 \
   -H 'Origin: http://localhost:5173' -H 'Content-Type: application/json' \
-  -d '{"engagement":"hourly_usd","budget":9.99,"name":"Test","email":"a@b.co","scope":"twenty characters at least"}'
-# → 422 "Budget must be at least $10/hr…"   (budget 10 passes; fixed_usd 500 and fixed_inr 50000 are rejected)
+  -d '{"engagement":"hourly_usd","budget":14.99,"name":"Test","email":"a@b.co","scope":"twenty characters at least"}'
+# → 422 "Budget must be at least $15/hr…"   (budget 15 passes; fixed_usd 500 and fixed_inr 50000 are rejected)
 ```

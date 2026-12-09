@@ -1,7 +1,7 @@
 /**
  * Inquiry endpoint for deveshmehta.runs-on.dev
  *
- * - Re-validates budget thresholds server-side (hourly ≥ $10/hr; fixed-price strictly greater)
+ * - Re-validates budget thresholds server-side (hourly ≥ $15/hr; fixed-price strictly greater)
  * - Honeypot field + optional Cloudflare Turnstile verification
  * - CORS restricted to ALLOWED_ORIGINS
  * - Delivers the brief by email through the Resend API
@@ -19,7 +19,7 @@ type Engagement = 'hourly_usd' | 'fixed_usd' | 'fixed_inr'
 
 /** Keep in sync with src/config/site.ts (budgetRules). */
 const RULES: Record<Engagement, { min: number; inclusive: boolean; label: string; fmt: (n: number) => string }> = {
-  hourly_usd: { min: 10, inclusive: true, label: 'Hourly (USD/hr)', fmt: (n) => `$${n.toLocaleString('en-US')}/hr` },
+  hourly_usd: { min: 15, inclusive: true, label: 'Hourly (USD/hr)', fmt: (n) => `$${n.toLocaleString('en-US')}/hr` },
   fixed_usd: { min: 500, inclusive: false, label: 'Fixed-Price (USD)', fmt: (n) => `$${n.toLocaleString('en-US')}` },
   fixed_inr: { min: 50000, inclusive: false, label: 'Fixed-Price (INR)', fmt: (n) => `₹${n.toLocaleString('en-IN')}` },
 }
@@ -78,7 +78,7 @@ function parse(body: Record<string, unknown>): Inquiry | string {
   const budget = typeof body.budget === 'number' ? body.budget : Number(body.budget)
   if (!Number.isFinite(budget)) return 'Budget must be a number.'
   const rule = RULES[engagement]
-  // hourly_usd: budget >= 10 · fixed_usd: budget > 500 · fixed_inr: budget > 50000
+  // hourly_usd: budget >= 15 · fixed_usd: budget > 500 · fixed_inr: budget > 50000
   const ok = rule.inclusive ? budget >= rule.min : budget > rule.min
   if (!ok) {
     const cmp = rule.inclusive ? 'at least' : 'greater than'
