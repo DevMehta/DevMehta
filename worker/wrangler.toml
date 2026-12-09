@@ -1,0 +1,15 @@
+name = "devesh-inquiry"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Comma-separated list of allowed browser origins
+ALLOWED_ORIGINS = "https://deveshmehta.runs-on.dev,http://localhost:5173,http://localhost:4173"
+TO_EMAIL = "deveshmehta1001@gmail.com"
+# Must be an address on a domain verified in Resend. onboarding@resend.dev works for testing
+# (it can only deliver to the Resend account owner's email).
+FROM_EMAIL = "Portfolio Inquiries <onboarding@resend.dev>"
+
+# Secrets (never commit): set with
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put TURNSTILE_SECRET   # optional
