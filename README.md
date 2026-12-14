@@ -4,7 +4,7 @@ Software engineer from Indore, India. I build **Python + React products** and **
 the kind that run unattended, recover from failures, and talk to a lot of third-party APIs.
 On the side I make games and 3D art in **Unity** and **Blender**.
 
-🌐 **Portfolio:** [deveshmehta.runs-on.dev](https://deveshmehta.runs-on.dev) · 💼 **LinkedIn:** [devesh-mehta-cg](https://www.linkedin.com/in/devesh-mehta-cg/)
+🌐 **Portfolio:** [deveshmehta.runs-on.dev](https://deveshmehta.runs-on.dev) · 💼 **LinkedIn:** [devesh-mehta-se](https://www.linkedin.com/in/devesh-mehta-se/)
 
 ---
 
@@ -35,4 +35,4 @@ On the side I make games and 3D art in **Unity** and **Blender**.
 - **Data:** PostgreSQL · MySQL · SQL Server
 - **Games / 3D:** Unity · C# · Blender · WebGL · AR
 
-📫 Open to interesting projects and collaborations. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/devesh-mehta-cg/).
+📫 Open to interesting projects and collaborations. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/devesh-mehta-se/).
