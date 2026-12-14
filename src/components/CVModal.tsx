@@ -51,11 +51,11 @@ const cvProjects: { name: string; stack: string; text: string; link?: { label: s
   {
     name: 'Tether · Space Rein',
     stack: 'Unity · C# · Blender · WebGL · Android',
-    text: 'GMTK Game Jam WebGL physics game with custom rope mechanics, and a 3D Android space game on Google Play.',
+    text: 'GMTK Game Jam WebGL physics game with custom rope mechanics, and a 3D Android space game on the Amazon Appstore.',
     link: { label: 'itch.io', href: 'https://vert3d.itch.io/tether' },
   },
 ]
-const spaceReinUrl = 'https://play.google.com/store/apps/details?id=com.Vibes.SpaceRien'
+const spaceReinUrl = 'https://www.amazon.com/Vibes-SpaceRein/dp/B0973M966K'
 
 /** Printable résumé. Deliberately contains no phone number. */
 export default function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -181,7 +181,7 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
                           <p className="font-mono text-[10px]">
                             <a className="text-teal-700 underline decoration-teal-700/30 underline-offset-2" href={p.link.href}>{p.link.label}</a>
                             {p.name.startsWith('Tether') && (
-                              <> · <a className="text-teal-700 underline decoration-teal-700/30 underline-offset-2" href={spaceReinUrl}>Google Play</a></>
+                              <> · <a className="text-teal-700 underline decoration-teal-700/30 underline-offset-2" href={spaceReinUrl}>Amazon Appstore</a></>
                             )}
                           </p>
                         )}

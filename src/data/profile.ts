@@ -54,7 +54,7 @@ export const projects: Project[] = [
     description: 'A 3D space game for Android built in Unity with C#, with assets and animation created in Blender.',
     stack: ['Unity 3D', 'C#', 'Blender', 'Android'],
     categories: ['games'],
-    link: { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.Vibes.SpaceRien' },
+    link: { label: 'Amazon Appstore', href: 'https://www.amazon.com/Vibes-SpaceRein/dp/B0973M966K' },
     status: 'Published',
   },
   {
