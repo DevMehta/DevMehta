@@ -12,12 +12,10 @@ On the side I make games and 3D art in **Unity** and **Blender**.
 - **AI Trainer (contract), DataAnnotation** (2026–present). Sharpening Python and JavaScript debugging, edge-case analysis and technical writing on code quality and security.
 
 #### Previously
-- **Associate Software Engineer, Protonshub Technologies** (2024–2026)
-  - Designed and built a QuickBooks Online → Xero financial-data migration platform (Flask, React, Docker, Redis, AWS RDS, OAuth2) that cut manual accounting effort by about 80%.
-  - Wrote the retry layer: OAuth2 refresh on 401, exponential backoff on 429, idempotency keys, and checkpointed, resumable jobs.
-  - Led 3 junior engineers extending the platform to other accounting systems.
-  - Shipped real-time face detection and recognition (OpenCV, TensorFlow/PyTorch, Socket.IO).
-- **Full-stack intern, Emperor Solutions** (2022). Built backend modules for AccSoft 2.0, an educational ERP used by several institutions (ASP.NET, SQL Server).
+- **Associate Software Engineer, Protonshub** (2024–26). Built a QuickBooks → Xero migration platform that cut manual accounting work by ~80%, and led 3 engineers.
+- **Intern, Emperor Solutions** (2022). Worked on an educational ERP.
+
+Full CV → [deveshmehta.runs-on.dev](https://deveshmehta.runs-on.dev)
 
 #### Things I've shipped
 | Project | What it is |
