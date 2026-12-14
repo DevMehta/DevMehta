@@ -25,7 +25,7 @@ On the side I make games and 3D art in **Unity** and **Blender**.
 | [Read Aloud Auto Next](https://chromewebstore.google.com/detail/read-aloud-auto-next-nove/hofdhgialpedbclcgdagnggkpcjekkeb) | Published Chrome extension: hands-free reading with automatic multi-page navigation and synced text-to-speech |
 | [Prashnottari](https://github.com/DevMehta/Prashnottari) | Real-time multiplayer quiz platform (Flask + Socket.IO) |
 | [Tether](https://vert3d.itch.io/tether) | WebGL physics action game made for the GMTK Game Jam (Unity, Blender) |
-| [Space Rein](https://play.google.com/store/apps/details?id=com.Vibes.SpaceRien) | 3D Android space game (Unity, Blender) |
+| [Space Rein](https://www.amazon.com/Vibes-SpaceRein/dp/B0973M966K) | 3D Android space game on the Amazon Appstore (Unity, Blender) |
 
 #### Tools I reach for
 - **AI / ML:** LLM pipelines · Ollama · OpenAI API · Hugging Face · faster-whisper · OpenCV · PyTorch
