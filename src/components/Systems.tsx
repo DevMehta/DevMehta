@@ -108,7 +108,7 @@ export default function Systems() {
           body={
             <>
               <p>Independently designed and built a secure platform migrating a client’s financial records from QuickBooks Online to Xero, then led three junior engineers extending it to other accounting systems.</p>
-              <p>The core is a generalized retry layer: refresh on 401, exponential backoff on 429, idempotency keys and checkpointed, resumable jobs — so migrations no longer stop mid-run.</p>
+              <p>The core is a generalized retry layer: refresh on 401, exponential backoff on 429, idempotency keys and checkpointed, resumable jobs. These help migrations recover from failures without restarting the run.</p>
             </>
           }
         >

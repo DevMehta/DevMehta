@@ -6,7 +6,7 @@ import { WindowBar } from './ui'
 const stages = [
   { id: 'ingest', label: 'Ingest', icon: Download, tool: 'YouTube download · FFmpeg', desc: 'Download the long-form video, extract a 16 kHz mono audio track, and probe streams with FFmpeg.' },
   { id: 'diarize', label: 'Diarize', icon: AudioLines, tool: 'faster-whisper · pyannote', desc: 'GPU transcription with word-level timestamps, merged with pyannote speaker turns.' },
-  { id: 'score', label: 'LLM Hook Score', icon: Sparkles, tool: 'Ollama · Mistral (local)', desc: 'A local LLM scores each candidate segment for hook strength and standalone value — deterministic settings for reproducible picks.' },
+  { id: 'score', label: 'LLM Hook Score', icon: Sparkles, tool: 'Ollama · Mistral (local)', desc: 'A local LLM scores each candidate segment for hook strength and standalone value, using fixed settings for repeatable results.' },
   { id: 'crop', label: '9:16 Crop & Subtitles', icon: Crop, tool: 'FFmpeg filters', desc: 'Cut on sentence boundaries, reframe 16:9 → 9:16 around the active speaker, burn in word-timed subtitles.' },
   { id: 'publish', label: 'Auto-Publish', icon: Upload, tool: 'YouTube & Facebook upload APIs', desc: 'Upload finished Shorts / Reels to YouTube and Facebook with generated titles and metadata.' },
 ] as const

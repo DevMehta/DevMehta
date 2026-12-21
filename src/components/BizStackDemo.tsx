@@ -108,7 +108,7 @@ export default function BizStackDemo() {
           {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? 'Copied' : 'Copy'}
         </button>
         {source === 'local' && (
-          <span className="text-xs text-ink-500">Live API unavailable from this browser — showing a deterministic local preview.</span>
+          <span className="text-xs text-ink-500">The live API is unavailable from this browser. Showing a local preview.</span>
         )}
       </div>
     </div>

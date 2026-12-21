@@ -62,13 +62,13 @@ export default function Inquiry() {
   const turnstile = useTurnstile(site.turnstileSiteKey, unlocked && !!endpoint)
 
   const brief = useMemo(() => {
-    const budget = Number.isFinite(amount) ? `${formatAmount(engagement, amount)} ${rule.unit}` : '—'
+    const budget = Number.isFinite(amount) ? `${formatAmount(engagement, amount)} ${rule.unit}` : 'Not provided'
     return [
       `Project inquiry for ${site.name}`,
       '',
       `Name: ${form.name}`,
       `Email: ${form.email}`,
-      `Company: ${form.company || '—'}`,
+      `Company: ${form.company || 'Not provided'}`,
       `Engagement: ${rule.label}`,
       `Budget: ${budget}`,
       `Project type: ${form.projectType}`,
@@ -79,7 +79,7 @@ export default function Inquiry() {
     ].join('\n')
   }, [form, amount, engagement, rule])
 
-  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Project inquiry — ${form.projectType}${form.company ? ` · ${form.company}` : ''}`)}&body=${encodeURIComponent(brief)}`
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Project inquiry: ${form.projectType}${form.company ? ` · ${form.company}` : ''}`)}&body=${encodeURIComponent(brief)}`
   const formValid = unlocked && form.name.trim().length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) && form.scope.trim().length >= 20
 
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -174,7 +174,7 @@ export default function Inquiry() {
           <div id={`${uid}-gate`} aria-live="polite" className="mt-4">
             {unlocked ? (
               <p className="flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3 text-sm text-emerald-200">
-                <Unlock size={16} className="mt-0.5 shrink-0" /> Great — that works. Step 2 is unlocked.
+                <Unlock size={16} className="mt-0.5 shrink-0" /> That works. Step 2 is unlocked.
               </p>
             ) : hasValue ? (
               <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-100">
@@ -211,7 +211,7 @@ export default function Inquiry() {
               <motion.div key="sent" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[360px] flex-col items-center justify-center text-center">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-400/15"><Check size={22} className="text-emerald-300" /></span>
                 <p className="mt-4 text-lg font-medium text-white">Brief received</p>
-                <p className="mt-1 max-w-sm text-sm text-ink-400">Thanks, {form.name.split(' ')[0]}. Your brief landed in my inbox — I’ll reply by email shortly.</p>
+                <p className="mt-1 max-w-sm text-sm text-ink-400">Thanks, {form.name.split(' ')[0]}. I received your brief and will reply by email.</p>
                 {site.calendarUrl && (
                   <a href={site.calendarUrl} target="_blank" rel="noreferrer" className="btn btn-ghost mt-5"><CalendarClock size={16} /> Book a discovery call now</a>
                 )}
@@ -279,13 +279,13 @@ export default function Inquiry() {
                     <a href={site.calendarUrl} target="_blank" rel="noreferrer" className="btn btn-ghost"><CalendarClock size={16} /> Book discovery call</a>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 text-xs text-ink-500" title="Set VITE_CALENDAR_URL to enable">
-                      <CalendarClock size={14} /> Discovery-call booking coming soon — mention it in your brief.
+                      <CalendarClock size={14} /> Mention a discovery call in your brief if you’d like to book one.
                     </span>
                   )}
                 </div>
                 <p className="flex items-center gap-1.5 text-xs text-ink-500">
                   <ShieldCheck size={13} />
-                  {endpoint ? 'Sent securely; budget is re-validated server-side.' : `No form backend yet — your brief goes straight to ${site.email}.`}
+                  {endpoint ? 'Sent securely; budget is re-validated server-side.' : `This opens your email client and addresses the brief to ${site.email}.`}
                 </p>
               </motion.form>
             )}

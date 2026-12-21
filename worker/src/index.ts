@@ -116,11 +116,11 @@ async function sendEmail(env: Env, q: Inquiry): Promise<void> {
   const rows: [string, string][] = [
     ['Name', q.name],
     ['Email', q.email],
-    ['Company', q.company || '—'],
+    ['Company', q.company || 'Not provided'],
     ['Engagement', rule.label],
     ['Budget', rule.fmt(q.budget)],
-    ['Project type', q.projectType || '—'],
-    ['Timeline', q.timeline || '—'],
+    ['Project type', q.projectType || 'Not provided'],
+    ['Timeline', q.timeline || 'Not provided'],
   ]
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nScope:\n${q.scope}\n`
   const html = `<h2 style="font-family:sans-serif">New project inquiry</h2>

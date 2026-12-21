@@ -1,7 +1,7 @@
 // Precomputed offline from synthetic samples in RAG-Curation-Engine/samples/
 // using curation-engine v0.7.1 (ChunkOptions: size=1500, overlap=150;
 // AuditOptions: target_chars=1500, max_tokens=512).
-// Do not edit metrics by hand — regenerate from the Python engine.
+// Regenerate metrics from the Python engine.
 
 export type RagStage = 'before' | 'after'
 

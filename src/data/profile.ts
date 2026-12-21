@@ -93,7 +93,7 @@ export const projects: Project[] = [
     title: 'Artisto',
     tagline: 'Artist-booking platform',
     description:
-      'Marketplace connecting clients with performers — singers, DJs, painters — for hourly or full-day event bookings.',
+      'Marketplace connecting clients with performers such as singers, DJs, and painters for hourly or full-day event bookings.',
     stack: ['React', 'Node.js'],
     categories: ['fullstack'],
     status: 'Client work',
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     title: 'AccSoft 2.0 ERP',
     tagline: 'Educational ERP used by multiple institutions',
     description:
-      'Backend modules and SQL Server stored procedures generating dynamic marksheets and attendance reports — PIVOT reshaping, parameterized multi-table queries, hash indexing and TRY…CATCH error handling.',
+      'Backend modules and SQL Server stored procedures generating dynamic marksheets and attendance reports using PIVOT reshaping, parameterized multi-table queries, hash indexing and TRY…CATCH error handling.',
     stack: ['ASP.NET', 'C#', 'SQL Server', 'JavaScript'],
     categories: ['fullstack'],
     status: 'Emperor Solutions',
@@ -188,9 +188,9 @@ export const education = [
 
 export const certifications = [
   { name: 'Building AI Agents & Agentic AI Systems via Microsoft AutoGen', issuer: 'Udemy', year: '2026' },
-  { name: 'Trainer — Python Workshop (Microsoft Training)', issuer: 'R Dot Ventures', year: '2024' },
+  { name: 'Python Workshop Trainer (Microsoft Training)', issuer: 'R Dot Ventures', year: '2024' },
   { name: 'Game Development with Python', issuer: 'Udemy', year: '2021' },
-  { name: 'Career Edge — Young Professional', issuer: 'TCS iON', year: '2020' },
+  { name: 'Career Edge: Young Professional', issuer: 'TCS iON', year: '2020' },
 ]
 
 /** `core` = strongest, most-used skills; highlighted in the Skills matrix. */

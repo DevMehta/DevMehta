@@ -29,7 +29,7 @@ const steps: Step[] = [
   { log: 'POST /Invoices batch 4 → 429 Too Many Requests · backoff 1s', tone: 'warn', checkpoint: 3, token: 2, backoffMs: 1000, keys: [k(1), k(2), k(3)], phase: 'throttle', explain: 'Rate limit hit. Back off exponentially (honouring Retry-After when present).' },
   { log: 'retry batch 4 → 429 · backoff 2s', tone: 'warn', checkpoint: 3, token: 2, backoffMs: 2000, keys: [k(1), k(2), k(3)], phase: 'throttle', explain: 'Delay doubles each attempt, with jitter, up to a cap.' },
   { log: `retry batch 4  Idempotency-Key: ${k(4)} → 200`, tone: 'ok', checkpoint: 4, token: 2, keys: [k(1), k(2), k(3), k(4)], phase: 'sync', explain: 'Throughput recovers without operator intervention.' },
-  { log: 'POST /Invoices batch 5 … connection reset — worker container restarted', tone: 'err', checkpoint: 4, token: 2, keys: [k(1), k(2), k(3), k(4)], phase: 'crash', explain: 'Worst case: the write may or may not have landed on the target before the crash.' },
+  { log: 'POST /Invoices batch 5 … connection reset. Worker container restarted', tone: 'err', checkpoint: 4, token: 2, keys: [k(1), k(2), k(3), k(4)], phase: 'crash', explain: 'Worst case: the write may or may not have landed on the target before the crash.' },
   { log: 'job#4471 resume · checkpoint 4/6 → re-send batch 5', tone: 'info', checkpoint: 4, token: 2, keys: [k(1), k(2), k(3), k(4)], phase: 'resume', explain: 'The job restarts from the last checkpoint instead of from zero.' },
   { log: `POST batch 5  Idempotency-Key: ${k(5)} → 200 (replayed, no duplicate)`, tone: 'ok', checkpoint: 5, token: 2, keys: [k(1), k(2), k(3), k(4), k(5)], phase: 'sync', explain: 'Because the key is identical, a write that already landed is not duplicated in the ledger.' },
   { log: `POST batch 6  Idempotency-Key: ${k(6)} → 200 · job complete ✓`, tone: 'ok', checkpoint: 6, token: 2, keys: [k(1), k(2), k(3), k(4), k(5), k(6)], phase: 'done', explain: '6/6 batches, zero duplicates, zero manual restarts.' },
@@ -123,7 +123,7 @@ export default function MigrationSimulator() {
             </div>
             <div className="rounded-md border hairline p-2">
               <dt className="text-ink-500">backoff</dt>
-              <dd className={s.backoffMs ? 'text-amber-300' : 'text-ink-200'}>{s.backoffMs ? `${s.backoffMs / 1000}s · 2^n + jitter` : '—'}</dd>
+              <dd className={s.backoffMs ? 'text-amber-300' : 'text-ink-200'}>{s.backoffMs ? `${s.backoffMs / 1000}s · 2^n + jitter` : 'None'}</dd>
             </div>
             <div className="col-span-2 rounded-md border hairline p-2">
               <dt className="text-ink-500">idempotency keys committed</dt>

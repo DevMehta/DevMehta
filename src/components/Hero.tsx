@@ -30,8 +30,8 @@ export default function Hero({ onOpenCV }: { onOpenCV: () => void }) {
               {site.role}
             </p>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-300">
-              I build production AI pipelines, automation systems and full-stack software — from local LLM and
-              speech pipelines to resilient financial-data migrations and paid edge APIs. 3+ years shipping Python,
+              I build production AI pipelines, automation systems and full-stack software. My work includes local LLM and speech pipelines,
+              resilient financial-data migrations, and paid edge APIs. 3+ years shipping Python,
               React and cloud backends.
             </p>
 
