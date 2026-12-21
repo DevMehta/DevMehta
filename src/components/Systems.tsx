@@ -1,12 +1,25 @@
-import type { ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { lazy, Suspense, useRef, type ReactNode } from 'react'
+import { motion, useInView } from 'framer-motion'
 import { ExternalLink } from 'lucide-react'
 import { Section } from './ui'
 import MigrationSimulator from './MigrationSimulator'
 import ClipAgentStepper from './ClipAgentStepper'
 import BizStackDemo, { BIZSTACK_URL } from './BizStackDemo'
+const RagCurationDemo = lazy(() => import('./RagCurationDemo'))
 
-function System({ index, title, kicker, metrics, stack, body, link, children }: {
+function CurationPreview() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '320px' })
+  const placeholder = <p className="panel min-h-32 p-5 text-sm text-ink-300">Preparing the sample inspector…</p>
+  return (
+    <div ref={ref}>
+      {inView ? <Suspense fallback={placeholder}><RagCurationDemo /></Suspense> : placeholder}
+    </div>
+  )
+}
+
+function System({ id, index, title, kicker, metrics, stack, body, link, children }: {
+  id?: string
   index: string
   title: string
   kicker: string
@@ -18,14 +31,15 @@ function System({ index, title, kicker, metrics, stack, body, link, children }: 
 }) {
   return (
     <motion.article
+      id={id}
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.5 }}
-      className="grid gap-8 border-t hairline pt-12 lg:grid-cols-[1fr_1.55fr]"
+      className="grid scroll-mt-24 gap-8 border-t hairline pt-12 lg:grid-cols-[1fr_1.55fr]"
     >
       <div>
-        <p className="font-mono text-xs text-ink-500">{index}</p>
+        <p className="font-mono text-xs text-ink-400">{index}</p>
         <h3 className="mt-2 text-2xl font-semibold text-white">{title}</h3>
         <p className="mt-1 text-sm text-emerald-300">{kicker}</p>
         <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-300">{body}</div>
@@ -58,11 +72,32 @@ export default function Systems() {
       id="systems"
       eyebrow="Flagship systems"
       title="Systems that keep running when things go wrong"
-      intro="Three builds, each with an interactive model of how it actually works. Play with them."
+      intro="Explore four systems through interactive examples of how they work."
     >
       <div className="space-y-16">
         <System
-          index="01 / financial data migration"
+          id="rag-curation-system"
+          index="01 / open-source data preparation"
+          title="RAG Curation Engine"
+          kicker="Creator and maintainer"
+          metrics={[
+            { value: '0', label: 'runtime dependencies' },
+            { value: 'Local', label: 'processing without a model API' },
+          ]}
+          stack={['Python standard library', 'JSONL', 'Apache-2.0']}
+          link={{ href: 'https://github.com/DevMehta/RAG-Curation-Engine', label: 'RAG Curation Engine on GitHub' }}
+          body={
+            <>
+              <p>I built this toolkit to prepare messy documents, chat logs, and tables for retrieval and fine-tuning. It removes page clutter, deduplicates inputs, masks common sensitive patterns, and exports chunks you can inspect before indexing.</p>
+              <p>Explore the sample on the right to trace the source through cleanup, chunking, and the readiness audit.</p>
+            </>
+          }
+        >
+          <CurationPreview />
+        </System>
+
+        <System
+          index="02 / financial data migration"
           title="QBO → Xero Migration Engine"
           kicker="Client platform · Protonshub Technologies"
           metrics={[
@@ -81,7 +116,7 @@ export default function Systems() {
         </System>
 
         <System
-          index="02 / local AI media pipeline"
+          index="03 / local AI media pipeline"
           title="ClipAgent"
           kicker="Long-form video → published Shorts, fully local"
           metrics={[
@@ -100,7 +135,7 @@ export default function Systems() {
         </System>
 
         <System
-          index="03 / edge-native SaaS"
+          index="04 / edge-native SaaS"
           title="BizStack API"
           kicker="HTML → Markdown for LLM ingestion"
           metrics={[

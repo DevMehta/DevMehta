@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Mail } from 'lucide-react'
 import { site } from './config/site'
@@ -16,6 +16,14 @@ export default function App() {
   const [palette, setPalette] = useState(false)
   // Deep link: deveshmehta.runs-on.dev/#cv opens the printable résumé directly.
   const [cv, setCv] = useState(() => typeof window !== 'undefined' && window.location.hash === '#cv')
+  // The demo anchor is created by React after the initial URL is loaded.
+  useEffect(() => {
+    if (window.location.hash !== '#rag-curation-system') return
+    const frame = requestAnimationFrame(() => {
+      document.getElementById('rag-curation-system')?.scrollIntoView()
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
   const openCV = useCallback(() => setCv(true), [])
   const closeCV = useCallback(() => {
     setCv(false)
@@ -24,11 +32,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a href="#systems" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:rounded-md focus:bg-emerald-400 focus:px-3 focus:py-2 focus:text-ink-950">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:rounded-md focus:bg-emerald-400 focus:px-3 focus:py-2 focus:text-ink-950">
         Skip to content
       </a>
       <Nav onPalette={() => setPalette(true)} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero onOpenCV={openCV} />
         <Systems />
         <Projects />
@@ -41,8 +49,8 @@ export default function App() {
           <p>© {new Date().getFullYear()} {site.name} · <span className="font-mono">{site.domain}</span></p>
           <div className="flex items-center gap-4">
             <a href={`mailto:${site.email}`} className="inline-flex items-center gap-1.5 hover:text-white"><Mail size={14} /> {site.email}</a>
-            <a href={site.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-white"><GitHubIcon className="h-4 w-4" /></a>
-            <a href={site.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-white"><LinkedInIcon className="h-4 w-4" /></a>
+            <a href={site.links.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="inline-grid size-9 place-items-center rounded hover:text-white"><GitHubIcon className="h-4 w-4" /></a>
+            <a href={site.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="inline-grid size-9 place-items-center rounded hover:text-white"><LinkedInIcon className="h-4 w-4" /></a>
           </div>
         </div>
       </footer>

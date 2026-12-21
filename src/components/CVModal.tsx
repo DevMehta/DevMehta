@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Printer, X } from 'lucide-react'
 import { site } from '../config/site'
-import { certifications, education, experience, skills } from '../data/profile'
+import { certifications, education, experience, projectLinks, ragEngineLinks, skills, type ProjectLink } from '../data/profile'
 
 const contactLinks = [
   { label: site.domain, href: site.url },
@@ -15,11 +15,17 @@ const contactLinks = [
 const highlights = [
   { value: '~80%', label: 'manual accounting effort removed' },
   { value: '3', label: 'junior engineers led' },
-  { value: '4', label: 'products shipped: SaaS API, Chrome extension, 2 games' },
+  { value: '5', label: 'products shipped: open-source toolkit, SaaS API, Chrome extension, 2 games' },
   { value: '3+ yrs', label: 'Python, React & cloud backends' },
 ]
 
-const cvProjects: { name: string; stack: string; text: string; link?: { label: string; href: string } }[] = [
+const cvProjects: { name: string; stack: string; text: string; link?: ProjectLink; links?: ProjectLink[] }[] = [
+  {
+    name: 'RAG Curation Engine',
+    stack: 'Python · JSONL · Docker',
+    text: 'Apache-2.0 toolkit I created and maintain: turns messy HTML, Markdown, chat logs and CSV exports into clean, deduplicated RAG/training chunks with a readiness report. Runs locally; published on PyPI and Docker Hub.',
+    links: ragEngineLinks,
+  },
   {
     name: 'QBO → Xero Migration Engine',
     stack: 'Flask · React · Docker · Redis · AWS RDS · OAuth2',
@@ -52,10 +58,12 @@ const cvProjects: { name: string; stack: string; text: string; link?: { label: s
     name: 'Tether · Space Rein',
     stack: 'Unity · C# · Blender · WebGL · Android',
     text: 'GMTK Game Jam WebGL physics game with custom rope mechanics, and a 3D Android space game on the Amazon Appstore.',
-    link: { label: 'itch.io', href: 'https://vert3d.itch.io/tether' },
+    links: [
+      { label: 'itch.io', href: 'https://vert3d.itch.io/tether' },
+      { label: 'Amazon Appstore', href: 'https://www.amazon.com/Vibes-SpaceRein/dp/B0973M966K' },
+    ],
   },
 ]
-const spaceReinUrl = 'https://www.amazon.com/Vibes-SpaceRein/dp/B0973M966K'
 
 /** Printable résumé. Deliberately contains no phone number. */
 export default function CVModal({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -145,7 +153,7 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
                     AI/ML and full stack engineer with 3+ years building production AI pipelines, automation systems and full-stack
                     software in Python, React and the cloud. Designed and built a financial-data migration platform that removed ~80% of
                     manual accounting effort and led three engineers extending it. Ships end to end: local LLM and speech pipelines,
-                    resilient OAuth2 integrations, and paid edge APIs.
+                    resilient OAuth2 integrations, paid edge APIs, and open-source RAG data tooling published on PyPI and Docker Hub.
                   </p>
                 </CvSection>
 
@@ -177,12 +185,14 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
                           <span className="font-mono text-[10px] text-slate-500">{p.stack}</span>
                         </div>
                         <p>{p.text}</p>
-                        {p.link && (
+                        {projectLinks(p).length > 0 && (
                           <p className="font-mono text-[10px]">
-                            <a className="text-teal-700 underline decoration-teal-700/30 underline-offset-2" href={p.link.href}>{p.link.label}</a>
-                            {p.name.startsWith('Tether') && (
-                              <> · <a className="text-teal-700 underline decoration-teal-700/30 underline-offset-2" href={spaceReinUrl}>Amazon Appstore</a></>
-                            )}
+                            {projectLinks(p).map((l, i) => (
+                              <span key={l.href}>
+                                {i > 0 && ' · '}
+                                <a className="text-teal-700 underline decoration-teal-700/30 underline-offset-2" href={l.href}>{l.label}</a>
+                              </span>
+                            ))}
                           </p>
                         )}
                       </div>

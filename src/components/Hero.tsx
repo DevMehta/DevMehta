@@ -42,6 +42,9 @@ export default function Hero({ onOpenCV }: { onOpenCV: () => void }) {
               <button className="btn btn-ghost" onClick={() => scrollToId('systems')}>
                 <Layers size={16} /> View Systems
               </button>
+              <a className="btn btn-ghost" href="#rag-curation-system">
+                Try RAG Curation <ArrowRight size={16} />
+              </a>
               <button className="btn btn-ghost" onClick={onOpenCV}>
                 <FileText size={16} /> Printable CV
               </button>

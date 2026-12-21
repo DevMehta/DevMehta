@@ -20,7 +20,7 @@ Full CV → [deveshmehta.runs-on.dev](https://deveshmehta.runs-on.dev)
 #### Things I've shipped
 | Project | What it is |
 |---|---|
-| [RAG Curation Engine](https://github.com/DevMehta/RAG-Curation-Engine) | I created and maintain this Apache-2.0 toolkit for preparing RAG and training datasets locally. [PyPI](https://pypi.org/project/curation-engine/) · [Docker Hub](https://hub.docker.com/r/derikmajin/rag-curation-engine) |
+| [RAG Curation Engine](https://github.com/DevMehta/RAG-Curation-Engine) | I created and maintain this Apache-2.0 toolkit for preparing RAG and training datasets locally. [Interactive demo](https://deveshmehta.runs-on.dev/#rag-curation-system) · [PyPI](https://pypi.org/project/curation-engine/) · [Docker Hub](https://hub.docker.com/r/derikmajin/rag-curation-engine) |
 | [Read Aloud Auto Next](https://chromewebstore.google.com/detail/read-aloud-auto-next-nove/hofdhgialpedbclcgdagnggkpcjekkeb) | Published Chrome extension: hands-free reading with automatic multi-page navigation and synced text-to-speech |
 | [Prashnottari](https://github.com/DevMehta/Prashnottari) | Real-time multiplayer quiz platform (Flask + Socket.IO) |
 | [Tether](https://vert3d.itch.io/tether) | WebGL physics action game made for the GMTK Game Jam (Unity, Blender) |

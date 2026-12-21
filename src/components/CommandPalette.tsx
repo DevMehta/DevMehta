@@ -18,6 +18,7 @@ export default function CommandPalette({ open, setOpen, onOpenCV }: { open: bool
       { id: 'commission', label: 'Commission a project', hint: 'Jump', icon: Send, run: go('commission'), keywords: 'hire freelance budget contact form' },
       { id: 'console', label: 'Systems & architecture console', hint: 'Jump', icon: Sparkles, run: go('top'), keywords: 'architecture terminal clipagent bizstack' },
       { id: 'systems', label: 'Flagship systems', hint: 'Jump', icon: Layers, run: go('systems'), keywords: 'qbo xero clipagent bizstack' },
+      { id: 'rag', label: 'Try RAG Curation Engine', hint: 'Jump', icon: FolderGit2, run: go('rag-curation-system'), keywords: 'open-source dataset curation chunks audit' },
       { id: 'projects', label: 'Project showcase', hint: 'Jump', icon: FolderGit2, run: go('projects') },
       { id: 'experience', label: 'Experience', hint: 'Jump', icon: Briefcase, run: go('experience'), keywords: 'work jobs' },
       { id: 'skills', label: 'Skills, education & certifications', hint: 'Jump', icon: Wrench, run: go('skills') },

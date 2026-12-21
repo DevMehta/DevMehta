@@ -30,7 +30,7 @@ export default function Nav({ onPalette }: { onPalette: () => void }) {
     <nav className={`fixed inset-x-0 top-0 z-50 transition-colors ${scrolled || open ? 'border-b hairline bg-ink-950/80 backdrop-blur-md' : 'border-b border-transparent'}`}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <button onClick={() => go('top')} className="font-mono text-sm text-ink-100">
-          <span className="text-emerald-400">~/</span>devesh<span className="text-ink-500">.mehta</span>
+          <span className="text-emerald-400">~/</span>devesh<span className="text-ink-400">.mehta</span>
         </button>
         <div className="hidden items-center gap-1 md:flex">
           {links.map((l) => (

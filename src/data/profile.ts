@@ -1,5 +1,10 @@
 export type Category = 'ai' | 'fullstack' | 'games'
 
+export interface ProjectLink {
+  label: string
+  href: string
+}
+
 export interface Project {
   id: string
   title: string
@@ -7,9 +12,23 @@ export interface Project {
   description: string
   stack: string[]
   categories: Category[]
-  link?: { label: string; href: string }
+  /** Single primary link (kept for older entries). */
+  link?: ProjectLink
+  /** Several direct links; takes precedence over `link` when present. */
+  links?: ProjectLink[]
   status?: string
 }
+
+/** All of a project's links, whether it uses `links` or the single `link`. */
+export function projectLinks(p: Pick<Project, 'link' | 'links'>): ProjectLink[] {
+  return p.links?.length ? p.links : p.link ? [p.link] : []
+}
+
+export const ragEngineLinks: ProjectLink[] = [
+  { label: 'GitHub', href: 'https://github.com/DevMehta/RAG-Curation-Engine' },
+  { label: 'PyPI', href: 'https://pypi.org/project/curation-engine/' },
+  { label: 'Docker Hub', href: 'https://hub.docker.com/r/derikmajin/rag-curation-engine' },
+]
 
 export const projects: Project[] = [
   {
@@ -17,10 +36,11 @@ export const projects: Project[] = [
     title: 'RAG Curation Engine',
     tagline: 'Open-source tooling for RAG and training datasets',
     description:
-      'I created and maintain this Apache-2.0 Python toolkit. It runs locally and turns messy HTML, Markdown, chat logs and CSV exports into cleaned, deduplicated datasets with inspectable chunks and a readiness report. Published on PyPI and Docker Hub.',
+      'Apache-2.0 Python toolkit I created and maintain. Runs locally and turns messy HTML, Markdown, chat logs and CSV exports into clean, deduplicated chunks with a readiness report.',
     stack: ['Python', 'RAG', 'JSONL', 'Docker'],
     categories: ['ai'],
-    link: { label: 'View source', href: 'https://github.com/DevMehta/RAG-Curation-Engine' },
+    link: ragEngineLinks[0],
+    links: ragEngineLinks,
     status: 'Open source',
   },
   {

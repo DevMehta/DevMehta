@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Boxes, Cpu, Gauge, Radio, Terminal } from 'lucide-react'
+import { ArrowRight, Boxes, Cpu, Database, Gauge, Radio, Terminal } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { minimumsSummary } from '../config/site'
 import { WindowBar, scrollToId } from './ui'
 
-type TargetId = 'clipagent' | 'qbo-xero' | 'bizstack' | 'readiness'
+type TargetId = 'clipagent' | 'qbo-xero' | 'bizstack' | 'rag-curation' | 'readiness'
 
 interface Node { label: string; sub: string; accent?: boolean }
 interface Target {
@@ -21,6 +21,36 @@ interface Target {
 }
 
 const targets: Target[] = [
+  {
+    id: 'rag-curation',
+    title: 'RAG Curation',
+    icon: Database,
+    command: 'inspect rag-curation',
+    summary: 'I built and maintain an open-source tool for preparing and auditing data before it goes into a RAG pipeline.',
+    flow: [
+      { label: 'Read', sub: 'HTML · chat · tables' },
+      { label: 'Clean', sub: 'page boilerplate' },
+      { label: 'Mask', sub: 'common patterns' },
+      { label: 'Deduplicate', sub: 'exact · near' },
+      { label: 'Chunk', sub: 'preserve structure', accent: true },
+      { label: 'Export', sub: 'JSONL · audit report' },
+    ],
+    facts: [
+      ['licence', 'Apache-2.0'],
+      ['runtime', 'Python standard library'],
+      ['release', 'GitHub · PyPI · Docker Hub'],
+      ['processing', 'local'],
+    ],
+    snippet: {
+      file: 'terminal (from the source checkout)',
+      lines: [
+        'python -m pip install curation-engine',
+        'curation-engine export samples/ --chunk --audit -o chunks.jsonl',
+        'curation-engine audit chunks.jsonl',
+      ],
+    },
+    jump: 'rag-curation-system',
+  },
   {
     id: 'clipagent',
     title: 'ClipAgent',
@@ -141,7 +171,7 @@ const targets: Target[] = [
     facts: [
       ['status', 'available'],
       ['timezone', 'IST · UTC+5:30'],
-      ['shipped', 'SaaS · extension · 2 games'],
+      ['shipped', 'Open-source toolkit · API · extension · games'],
       ['minimums', minimumsSummary.replace('Minimums: ', '')],
     ],
     snippet: {
@@ -182,7 +212,7 @@ function Flow({ nodes }: { nodes: Node[] }) {
                 n.accent ? 'border-emerald-500/40 bg-emerald-500/[0.06]' : 'hairline bg-ink-900/60'
               } ${live ? '!border-cyan-400/70 !bg-cyan-400/[0.07]' : ''}`}
             >
-              <p className="flex items-center gap-1.5 font-mono text-[10px] text-ink-500">
+              <p className="flex items-center gap-1.5 font-mono text-[10px] text-ink-400">
                 <span className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-cyan-300' : n.accent ? 'bg-emerald-400' : 'bg-ink-600'}`} />
                 {String(i + 1).padStart(2, '0')}
               </p>
@@ -202,7 +232,7 @@ function Flow({ nodes }: { nodes: Node[] }) {
 type Line = { kind: 'in' | 'out' | 'err'; text: ReactNode }
 
 export default function SystemsConsole() {
-  const [active, setActive] = useState<TargetId>('clipagent')
+  const [active, setActive] = useState<TargetId>('rag-curation')
   const [input, setInput] = useState('')
   const [history, setHistory] = useState<Line[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
@@ -237,15 +267,14 @@ export default function SystemsConsole() {
     <div className="panel overflow-hidden shadow-2xl shadow-emerald-950/20">
       <WindowBar title="devesh@systems: ~/architecture" right={<span className="hidden font-mono text-[11px] text-ink-500 sm:inline">type <span className="text-ink-300">help</span> below</span>} />
 
-      <div className="flex gap-1 overflow-x-auto border-b hairline px-2 py-1.5" role="tablist" aria-label="Systems">
+      <div className="flex gap-1 overflow-x-auto border-b hairline px-2 py-1.5" role="group" aria-label="Select a system">
         {targets.map((x) => {
           const Icon = x.icon
           const on = x.id === active
           return (
             <button
               key={x.id}
-              role="tab"
-              aria-selected={on}
+              aria-pressed={on}
               onClick={() => setActive(x.id)}
               className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors ${
                 on ? 'bg-ink-800 text-white' : 'text-ink-400 hover:bg-ink-850 hover:text-ink-200'
@@ -258,7 +287,7 @@ export default function SystemsConsole() {
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div key={t.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="space-y-4 p-4" role="tabpanel">
+        <motion.div key={t.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="space-y-4 p-4">
           <div>
             <p className="code text-ink-300"><span className="text-emerald-400">❯</span> {t.command}</p>
             <p className="mt-1 text-sm text-ink-300">{t.summary}</p>
@@ -270,20 +299,20 @@ export default function SystemsConsole() {
             <dl className="grid grid-cols-2 content-start gap-2">
               {t.facts.map(([k, v]) => (
                 <div key={k} className="rounded-md border hairline p-2.5">
-                  <dt className="font-mono text-[10px] uppercase tracking-wider text-ink-500">{k}</dt>
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-ink-400">{k}</dt>
                   <dd className="mt-0.5 text-[13px] text-ink-100">{v}</dd>
                 </div>
               ))}
             </dl>
             <div className="min-w-0 rounded-md border hairline bg-ink-950/60">
-              <p className="border-b hairline px-3 py-1.5 font-mono text-[10px] text-ink-500">{t.snippet.file}</p>
+              <p className="border-b hairline px-3 py-1.5 font-mono text-[10px] text-ink-400">{t.snippet.file}</p>
               <pre className="code overflow-x-auto px-3 py-2 text-[11.5px] text-ink-200">{t.snippet.lines.join('\n')}</pre>
             </div>
           </div>
 
           {t.jump && (
             <button onClick={() => scrollToId(t.jump!)} className="inline-flex items-center gap-1.5 font-mono text-[11px] text-cyan-300 hover:text-cyan-200">
-              {t.jump === 'commission' ? 'open the commission form' : 'see the interactive deep-dive'} <ArrowRight size={12} />
+              {t.jump === 'commission' ? 'open the commission form' : t.jump === 'rag-curation-system' ? 'try the curation demo' : 'see the interactive deep-dive'} <ArrowRight size={12} />
             </button>
           )}
         </motion.div>
