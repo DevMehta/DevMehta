@@ -13,6 +13,17 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'rag-curation-engine',
+    title: 'RAG Curation Engine',
+    tagline: 'Open-source tooling for RAG and training datasets',
+    description:
+      'I created and maintain this Apache-2.0 Python toolkit. It runs locally and turns messy HTML, Markdown, chat logs and CSV exports into cleaned, deduplicated datasets with inspectable chunks and a readiness report. Published on PyPI and Docker Hub.',
+    stack: ['Python', 'RAG', 'JSONL', 'Docker'],
+    categories: ['ai'],
+    link: { label: 'View source', href: 'https://github.com/DevMehta/RAG-Curation-Engine' },
+    status: 'Open source',
+  },
+  {
     id: 'read-aloud',
     title: 'Read Aloud Auto Next',
     tagline: 'Hands-free web reading extension',
