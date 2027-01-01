@@ -133,7 +133,8 @@ export const projects: Project[] = [
 export interface Role {
   title: string
   org: string
-  place: string
+  place?: string
+  link?: ProjectLink
   period: string
   points: string[]
 }
@@ -147,6 +148,15 @@ export const experience: Role[] = [
     points: [
       'Python and JavaScript debugging with careful edge-case analysis.',
       'Clear technical writing on code quality and security best practices.',
+    ],
+  },
+  {
+    title: 'Freelance Web Developer',
+    org: 'Gaurav D Jain and Associates',
+    link: { label: 'gdjca.in', href: 'https://gdjca.in' },
+    period: 'Jan 2027',
+    points: [
+      'Shipped a responsive, zero-dependency site for a chartered accountancy firm on Cloudflare Workers Static Assets. Migrated DNS and configured SPF, DKIM and DMARC for Zoho Mail.',
     ],
   },
   {
@@ -197,8 +207,8 @@ export const certifications = [
 export const skills: { group: string; items: string[]; core: string[] }[] = [
   { group: 'Applied AI & LLMs', core: ['LLM pipelines', 'Ollama / Mistral', 'faster-whisper', 'OpenAI API'], items: ['LLM pipelines', 'Ollama / Mistral', 'Hugging Face', 'OpenAI API', 'Microsoft AutoGen', 'faster-whisper', 'pyannote', 'OpenCV', 'TensorFlow', 'PyTorch'] },
   { group: 'Backend & APIs', core: ['Python', 'Flask', 'FastAPI', 'REST'], items: ['Python', 'Flask', 'FastAPI', 'Django', 'Node.js', 'ASP.NET', 'REST', 'WebSockets / Socket.IO', 'Redis', 'OAuth2', 'Webhooks & jobs'] },
-  { group: 'Frontend', core: ['React', 'TypeScript'], items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
-  { group: 'Cloud & DevOps', core: ['AWS (RDS, S3, EC2)', 'Docker'], items: ['AWS (RDS, S3, EC2)', 'Cloudflare Workers', 'Docker', 'GitHub Actions', 'Linux', 'FFmpeg'] },
+  { group: 'Frontend', core: ['React', 'TypeScript'], items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'] },
+  { group: 'Cloud & DevOps', core: ['AWS (RDS, S3, EC2)', 'Docker'], items: ['AWS (RDS, S3, EC2)', 'Cloudflare Workers', 'DNS', 'Docker', 'GitHub Actions', 'Linux', 'FFmpeg'] },
   { group: 'Data', core: ['PostgreSQL'], items: ['PostgreSQL', 'MySQL', 'SQL Server'] },
   { group: 'Games & XR', core: ['Unity', 'C#'], items: ['Unity', 'C#', 'Blender', 'WebGL', 'AR'] },
 ]

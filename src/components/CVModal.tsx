@@ -165,7 +165,9 @@ export default function CVModal({ open, onClose }: { open: boolean; onClose: () 
                           <h3 className="font-display text-[13px] font-semibold text-slate-900">{r.title}</h3>
                           <span className="font-mono text-[10.5px] whitespace-nowrap text-slate-500">{r.period}</span>
                         </div>
-                        <p className="text-[11.5px] font-medium text-emerald-700">{r.org} <span className="font-normal text-slate-400">· {r.place}</span></p>
+                        <p className="text-[11.5px] font-medium text-emerald-700">
+                          {r.org} · {r.link ? <a className="underline underline-offset-2" href={r.link.href}>{r.link.label}</a> : <span className="font-normal text-slate-400">{r.place}</span>}
+                        </p>
                         <ul className="mt-1 space-y-0.5">
                           {r.points.map((p) => (
                             <li key={p} className="relative pl-3.5 before:absolute before:top-[0.62em] before:left-0 before:h-[3px] before:w-[3px] before:rounded-full before:bg-emerald-500">{p}</li>

@@ -21,7 +21,9 @@ export function Experience() {
               <h3 className="text-lg font-semibold text-white">{r.title}</h3>
               <span className="font-mono text-xs text-ink-400">{r.period}</span>
             </div>
-            <p className="text-sm text-emerald-300/90">{r.org} <span className="text-ink-500">· {r.place}</span></p>
+            <p className="text-sm text-emerald-300/90">
+              {r.org} · {r.link ? <a className="underline underline-offset-2" href={r.link.href}>{r.link.label}</a> : <span className="text-ink-500">{r.place}</span>}
+            </p>
             <ul className="mt-3 space-y-1.5 text-[15px] text-ink-300">
               {r.points.map((pt) => (
                 <li key={pt} className="flex gap-2.5"><span className="mt-2.5 h-px w-3 shrink-0 bg-ink-500" />{pt}</li>
